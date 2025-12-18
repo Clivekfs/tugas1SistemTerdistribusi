@@ -68,30 +68,34 @@ Bertindak sebagai pengamat pasif yang menerima salinan seluruh pesan untuk diana
 │   └── run.bash         # Konfigurasi & Startup Node C
 └── node_d/
     └── run.bash         # Konfigurasi & Startup Node D
+```
+
 🚀 Getting Started
 Prerequisites
 Python 3.x.
 
-Terminal Linux (rekomendasi: GNS3 dengan image royyana/netics-pc:debi-latest).
+Terminal Linux (GNS3 dengan image royyana/netics-pc:debi-latest).
 
 Installation
-Clone repository:
+Clone repository:https://github.com/Clivekfs/tugas1SistemTerdistribusi.git
 
-Bash
 
+```
 git clone <url-repository-anda>
 cd DistributedSystem_Tugas1_TimeSync
 Pastikan izin eksekusi script:
+```
 
-Bash
-
+```
 chmod +x node_*/run.bash
 Usage
 Jalankan Logger (Node C):
+```
 
-Bash
-
+```
 python3 program/logger.py --bind 0.0.0.0 --port 5000 --expect 10
+```
+
 Jalankan Peer Nodes: Buka terminal terpisah untuk setiap node, lalu jalankan ./run.bash di dalam folder masing-masing.
 
 📊 Results & Analysis
