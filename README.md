@@ -68,3 +68,39 @@ Bertindak sebagai pengamat pasif yang menerima salinan seluruh pesan untuk diana
 │   └── run.bash         # Konfigurasi & Startup Node C
 └── node_d/
     └── run.bash         # Konfigurasi & Startup Node D
+🚀 Getting Started
+Prerequisites
+Python 3.x.
+
+Terminal Linux (rekomendasi: GNS3 dengan image royyana/netics-pc:debi-latest).
+
+Installation
+Clone repository:
+
+Bash
+
+git clone <url-repository-anda>
+cd DistributedSystem_Tugas1_TimeSync
+Pastikan izin eksekusi script:
+
+Bash
+
+chmod +x node_*/run.bash
+Usage
+Jalankan Logger (Node C):
+
+Bash
+
+python3 program/logger.py --bind 0.0.0.0 --port 5000 --expect 10
+Jalankan Peer Nodes: Buka terminal terpisah untuk setiap node, lalu jalankan ./run.bash di dalam folder masing-masing.
+
+📊 Results & Analysis
+Logger akan memberikan output perbandingan urutan pesan:
+
+Naive Order: Berdasarkan waktu fisik lokal pengirim (rentan salah urutan jika ada drift).
+
+Causal Order (Lamport): Urutan logis searah.
+
+Causal Order (Vector Clock): Urutan topologis yang mendeteksi relasi kausal secara akurat.
+
+Contoh Deteksi Konkurensi: ACK-B-3881002 || CHAT-A-3881050 (concurrent) — Menunjukkan kedua kejadian tersebut tidak saling mempengaruhi secara kausal.
